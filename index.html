@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Winter Called Shosho ❄️💙</title>
+  <!-- Custom Icy Blue Heart Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23BDEBFF'/%3E%3Cstop offset='50%25' stop-color='%23A5E8F5'/%3E%3Cstop offset='100%25' stop-color='%23FFD6E7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 57.5C32 57.5 6 41.2 6 22.4C6 14.1 12.6 7.5 20.8 7.5C25.7 7.5 30 9.9 32 13.7C34 9.9 38.3 7.5 43.2 7.5C51.4 7.5 58 14.1 58 22.4C58 41.2 32 57.5 32 57.5Z'/%3E%3Cpath fill='%23F8FCFF' opacity='0.6' d='M20 13c-4 0-8 3.2-8 8 0 1.2 1.8 1.2 2 0 .5-3.4 3-5.8 6-6 1.3-.1 1.3-2 0-2z'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            icy: '#BDEBFF',
+            frost: '#F8FCFF',
+            midnight: '#142D4E',
+            deepnight: '#091426',
+            lavender: '#DCD6FF',
+            cyanice: '#A5E8F5',
+            blush: '#FFD6E7',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+          animation: {
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3.5s ease-in-out infinite',
+            'aurora': 'auroraShift 16s ease-in-out infinite alternate',
+            'spin-slow': 'spin 18s linear infinite',
+            'shimmer': 'shimmer 2.8s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 22px rgba(189, 235, 255, 0.35), 0 0 45px rgba(255, 214, 231, 0.18)' },
+              '50%': { boxShadow: '0 0 36px rgba(189, 235, 255, 0.7), 0 0 65px rgba(255, 214, 231, 0.38)' },
+            },
+            auroraShift: {
+              '0%': { transform: 'translateX(-8%) translateY(-4%) rotate(-2deg) scale(1)' },
+              '50%': { transform: 'translateX(6%) translateY(3%) rotate(2deg) scale(1.06)' },
+              '100%': { transform: 'translateX(-3%) translateY(-2%) rotate(-1deg) scale(1.02)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --icy: #BDEBFF;
+      --frost: #F8FCFF;
+      --midnight: #142D4E;
+      --deepnight: #081222;
+      --lavender: #DCD6FF;
+      --cyanice: #A5E8F5;
+      --blush: #FFD6E7;
+    }
+
+    body {
+      background-color: var(--deepnight);
+      color: var(--frost);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Frosted Glassmorphism */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(248, 252, 255, 0.11) 0%, rgba(189, 235, 255, 0.05) 50%, rgba(220, 214, 255, 0.07) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(189, 235, 255, 0.25);
+      box-shadow: 0 12px 40px rgba(4, 12, 26, 0.45), inset 0 1px 1px rgba(248, 252, 255, 0.25);
+    }
+
+    .glass-card-strong {
+      background: linear-gradient(160deg, rgba(20, 45, 78, 0.86) 0%, rgba(11, 25, 48, 0.92) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(189, 235, 255, 0.32);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(248, 252, 255, 0.25);
+    }
+
+    .frost-border {
+      position: relative;
+    }
+    .frost-border::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(189,235,255,0.55), rgba(255,214,231,0.35), rgba(220,214,255,0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Aurora Borealis Background Layers */
+    .aurora-bg {
+      position: fixed;
+      inset: -15%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 40% at 20% 18%, rgba(165, 232, 245, 0.16), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 80% 22%, rgba(220, 214, 255, 0.16), transparent 70%),
+        radial-gradient(ellipse 55% 38% at 50% 12%, rgba(255, 214, 231, 0.11), transparent 70%),
+        radial-gradient(circle at 50% 85%, rgba(20, 45, 78, 0.65), #07101f 85%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081222;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #BDEBFF, #DCD6FF);
+      border-radius: 999px;
+    }
+
+    /* Envelope Flap Animation */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .envelope-card:hover .envelope-flap {
+      transform: rotateX(32deg);
+    }
+
+    /* Paper Stationery Texture */
+    .letter-paper {
+      background: linear-gradient(180deg, #F8FCFF 0%, #EEF8FF 100%);
+      color: #142D4E;
+      background-image:
+        radial-gradient(rgba(189, 235, 255, 0.35) 1px, transparent 0),
+        linear-gradient(180deg, #F8FCFF 0%, #EEF7FF 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+
+    /* Ice Crystal Clip/Shape */
+    .crystal-card {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .crystal-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 42px rgba(165, 232, 245, 0.25), inset 0 0 20px rgba(248, 252, 255, 0.2);
+    }
+    .crystal-active {
+      background: linear-gradient(145deg, rgba(189, 235, 255, 0.26), rgba(255, 214, 231, 0.22)) !important;
+      border-color: rgba(255, 214, 231, 0.75) !important;
+      box-shadow: 0 0 32px rgba(189, 235, 255, 0.45), 0 0 18px rgba(255, 214, 231, 0.35) !important;
+    }
+
+    /* Gift Box Lid Animation */
+    .gift-lid {
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
+    }
+    .gift-opened .gift-lid {
+      transform: translateY(-95px) rotate(-18deg) scale(1.05);
+      opacity: 0;
+    }
+
+    /* Hide scrollbar for horizontal pill nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-midnight">
+
+  <!-- 0. CUSTOM LOADING OVERLAY -->
+  <div id="loading-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#07101f] transition-opacity duration-1000 px-6 text-center">
+    <div class="relative mb-6">
+      <div class="w-24 h-24 rounded-full border border-icy/30 flex items-center justify-center animate-pulse-glow bg-midnight/40 backdrop-blur-md">
+        <!-- Glowing Snowflake SVG -->
+        <svg class="w-12 h-12 text-icy animate-spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+          <polyline points="9 5 12 8 15 5"></polyline>
+          <polyline points="9 19 12 16 15 19"></polyline>
+          <polyline points="5 9 8 12 5 15"></polyline>
+          <polyline points="19 9 16 12 19 15"></polyline>
+        </svg>
+      </div>
+      <span class="absolute -top-1 -right-1 text-blush text-lg animate-bounce">❤️</span>
+    </div>
+    <p class="font-serif italic text-2xl sm:text-3xl text-frost tracking-wide max-w-md leading-relaxed">
+      "Preparing a little universe for the girl who owns my heart... ❄️"
+    </p>
+    <div class="mt-6 w-48 h-1.5 bg-midnight/80 rounded-full overflow-hidden border border-icy/20">
+      <div id="loader-bar" class="h-full bg-gradient-to-r from-icy via-blush to-lavender w-0 transition-all duration-300 rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND AURORA & FULLSCREEN SNOW/HEART CANVAS -->
+  <div class="aurora-bg animate-aurora"></div>
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+  <canvas id="burst-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header id="top-nav" class="fixed top-0 inset-x-0 z-40 transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3">
+      <div class="glass-card rounded-full px-4 py-2.5 flex items-center justify-between gap-2">
+        <a href="#welcome" class="flex items-center gap-2 shrink-0 group">
+          <span class="text-lg">❄️</span>
+          <span class="font-serif font-bold text-base sm:text-lg tracking-wide bg-gradient-to-r from-frost via-icy to-blush bg-clip-text text-transparent">
+            A Winter Called Shosho
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-frost/85">
+          <a href="#countdown" class="px-3 py-1.5 rounded-full hover:bg-icy/15 hover:text-icy transition">December</a>
+          <a href="#letters" class="px-3 py-1.5 rounded-full hover:bg-icy/15 hover:text-icy transition">Letters</a>
+          <a href="#arcade" class="px-3 py-1.5 rounded-full hover:bg-icy/15 hover:text-icy transition">Love Arcade</a>
+          <a href="#memories" class="px-3 py-1.5 rounded-full hover:bg-icy/15 hover:text-icy transition">Memories</a>
+          <a href="#promises" class="px-3 py-1.5 rounded-full hover:bg-icy/15 hover:text-icy transition">Promises</a>
+          <a href="#dreams" class="px-3 py-1.5 rounded-full hover:bg-icy/15 hover:text-icy transition">Dreams</a>
+          <a href="#love-generator" class="px-3 py-1.5 rounded-full hover:bg-icy/15 hover:text-icy transition">Love Notes</a>
+          <a href="#surprise" class="px-3 py-1.5 rounded-full hover:bg-blush/20 text-blush transition">Surprise 🎁</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Snow Density Toggle -->
+          <button id="snow-toggle-btn" title="Adjust Snowfall" class="px-2.5 py-1.5 rounded-full bg-midnight/60 border border-icy/25 text-xs text-icy hover:bg-icy/20 transition flex items-center gap-1">
+            <span>🌨️</span>
+            <span id="snow-mode-label" class="hidden sm:inline">Blizzard</span>
+          </button>
+
+          <!-- Ambient Winter Music Box Toggle (Default Muted) -->
+          <button id="music-toggle-btn" title="Toggle Winter Music Box" class="px-3 py-1.5 rounded-full bg-midnight/70 border border-blush/35 text-xs font-medium text-frost hover:bg-blush/20 transition flex items-center gap-1.5">
+            <span id="music-icon">🔇</span>
+            <span id="music-label">Music Off</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="relative z-20">
+
+    <!-- =========================================================
+         1. THE GRAND WELCOME SCREEN
+    ========================================================== -->
+    <section id="welcome" class="relative min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-16 pb-24 text-center overflow-hidden">
+      <!-- Glowing Moon & Ambient Halo -->
+      <div class="absolute top-14 right-[10%] sm:right-[16%] w-28 h-28 sm:w-40 sm:h-40 rounded-full bg-gradient-to-br from-frost via-icy to-lavender opacity-85 blur-[1px] shadow-[0_0_90px_rgba(189,235,255,0.65)] pointer-events-none animate-float-slow"></div>
+
+      <!-- Subtle Hero Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm text-icy tracking-widest uppercase mb-6">
+        <span>❄️</span>
+        <span>Our Winter, Our Forever • A Love Story Written in Snowflakes</span>
+        <span>💙</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="font-serif font-bold text-4xl sm:text-6xl md:text-7xl max-w-4xl leading-[1.12] tracking-tight text-frost drop-shadow-[0_4px_24px_rgba(189,235,255,0.35)]">
+        Welcome to our little winter wonderland, <span class="bg-gradient-to-r from-icy via-blush to-lavender bg-clip-text text-transparent italic">Shosho.</span> ❄️
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-6 font-serif italic text-xl sm:text-2xl md:text-3xl text-icy/90 max-w-2xl leading-relaxed">
+        "Even if the world freezes, my heart will always find warmth in you."
+      </p>
+
+      <!-- Glowing Interactive Enter Button -->
+      <div class="mt-10 flex flex-col items-center gap-4">
+        <button id="enter-world-btn" class="group relative px-8 sm:px-10 py-4 sm:py-5 rounded-full font-semibold text-sm sm:text-base tracking-wider uppercase text-midnight bg-gradient-to-r from-icy via-frost to-blush shadow-[0_0_35px_rgba(189,235,255,0.6)] hover:shadow-[0_0_55px_rgba(255,214,231,0.85)] hover:scale-105 active:scale-95 transition-all duration-300 animate-pulse-glow cursor-pointer">
+          <span class="relative z-10 flex items-center gap-2.5">
+            <span>ENTER OUR LITTLE WORLD</span>
+            <span class="text-lg group-hover:scale-125 transition-transform">❤️</span>
+          </span>
+        </button>
+
+        <!-- Personalized Romantic Greeting revealed after clicking -->
+        <div id="personal-greeting-banner" class="hidden max-w-xl mt-4 px-6 py-4 rounded-2xl glass-card frost-border text-center transition-all duration-700">
+          <p class="font-script text-2xl sm:text-3xl text-blush mb-1">Welcome home, my winter princess ✨</p>
+          <p class="text-xs sm:text-sm text-frost/90 leading-relaxed">
+            Every snowflake, every letter, and every little game in this universe was crafted exclusively for you, Shosho. Scroll gently and feel how deeply you are loved.
+          </p>
+        </div>
+      </div>
+
+      <!-- Winter Pine Forest SVG Silhouette at Bottom of Hero -->
+      <div class="absolute bottom-0 inset-x-0 pointer-events-none select-none overflow-hidden leading-none">
+        <svg class="w-full h-28 sm:h-40 md:h-48 text-[#060e1c]" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,220 L0,165 L35,115 L55,145 L90,85 L125,145 L145,120 L185,175 L220,105 L255,165 L295,90 L335,160 L370,125 L415,180 L460,95 L505,165 L545,115 L590,175 L635,85 L680,160 L725,110 L770,175 L820,90 L865,160 L910,115 L955,170 L1000,85 L1045,160 L1090,115 L1135,175 L1185,95 L1230,165 L1275,110 L1320,170 L1365,100 L1405,160 L1440,125 L1440,220 Z" opacity="0.55"/>
+          <path d="M0,220 L0,185 Q360,150 720,185 T1440,175 L1440,220 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. THE MAIN LOVE COUNTDOWN
+    ========================================================== -->
+    <section id="countdown" class="py-20 sm:py-28 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div class="glass-card frost-border rounded-3xl p-7 sm:p-12 md:p-14 text-center relative overflow-hidden">
+        <!-- Decorative Corner Crystals -->
+        <div class="absolute -top-10 -left-10 w-36 h-36 bg-icy/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-blush/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <span class="inline-block px-4 py-1 rounded-full bg-icy/15 border border-icy/30 text-icy text-xs font-semibold tracking-widest uppercase mb-4">
+          ⏳ Counting Every Second With You
+        </span>
+
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-frost mb-3">
+          December: Our Last Chapter of This Year
+        </h2>
+        <p class="text-sm sm:text-base text-cyanice/90 max-w-2xl mx-auto mb-10">
+          December marks the final month of this year celebrating our love — yet it is only the prologue to all the years waiting ahead for us.
+        </p>
+
+        <!-- Real-Time Countdown Boxes -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto mb-10">
+          <div class="rounded-2xl bg-midnight/65 border border-icy/30 p-4 sm:p-6 shadow-inner">
+            <div id="cd-days" class="font-serif font-bold text-4xl sm:text-5xl text-icy">00</div>
+            <div class="text-xs uppercase tracking-widest text-frost/70 mt-1">Days</div>
+          </div>
+          <div class="rounded-2xl bg-midnight/65 border border-icy/30 p-4 sm:p-6 shadow-inner">
+            <div id="cd-hours" class="font-serif font-bold text-4xl sm:text-5xl text-frost">00</div>
+            <div class="text-xs uppercase tracking-widest text-frost/70 mt-1">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-midnight/65 border border-icy/30 p-4 sm:p-6 shadow-inner">
+            <div id="cd-minutes" class="font-serif font-bold text-4xl sm:text-5xl text-lavender">00</div>
+            <div class="text-xs uppercase tracking-widest text-frost/70 mt-1">Minutes</div>
+          </div>
+          <div class="rounded-2xl bg-midnight/65 border border-blush/40 p-4 sm:p-6 shadow-inner">
+            <div id="cd-seconds" class="font-serif font-bold text-4xl sm:text-5xl text-blush">00</div>
+            <div class="text-xs uppercase tracking-widest text-frost/70 mt-1">Seconds</div>
+          </div>
+        </div>
+
+        <!-- Romantic Verbatim Message -->
+        <div class="max-w-3xl mx-auto bg-deepnight/55 border border-icy/20 rounded-2xl p-6 sm:p-8">
+          <p class="font-serif italic text-lg sm:text-2xl text-frost/95 leading-relaxed">
+            "Another year is coming to an end, but my love for you isn't reaching an ending. Every month, every day, every second with you has become a beautiful part of my life. I don't want just another year with you, Shosho. I want every year, every winter, every spring, and every lifetime. This is not our final chapter. It's just another beautiful page in our forever."
+          </p>
+          <div class="mt-4 text-blush text-sm font-medium tracking-wide">❄️ Forever & Always Yours 💙</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. 💌 OUR LOVE LETTERS ("Letters Frozen in Time")
+    ========================================================== -->
+    <section id="letters" class="py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-blush/15 border border-blush/30 text-blush text-xs font-semibold tracking-widest uppercase mb-3">
+          💌 Handwritten For Your Heart
+        </span>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-frost">
+          Letters Frozen in Time
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-icy/85 max-w-xl mx-auto">
+          Tap any wax-sealed envelope to break the frost and read what my heart whispers to you.
+        </p>
+      </div>
+
+      <!-- Envelopes Grid -->
+      <div id="letters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Add Future Letter Button -->
+      <div class="mt-10 text-center">
+        <button id="open-add-letter-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-card hover:bg-icy/20 text-icy text-sm font-medium transition cursor-pointer">
+          <span>✍️</span>
+          <span>Write & Seal Another Love Letter</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. 🎮 OUR PRIVATE LOVE ARCADE (5 Mini-Games)
+    ========================================================== -->
+    <section id="arcade" class="py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-lavender/15 border border-lavender/35 text-lavender text-xs font-semibold tracking-widest uppercase mb-3">
+          🎮 Playful Moments Just For Us
+        </span>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-frost">
+          Our Private Love Arcade
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-icy/85 max-w-xl mx-auto">
+          Five little winter games crafted to make you smile, Shosho. Your scores & unlocked treats save automatically!
+        </p>
+      </div>
+
+      <!-- Game Selector Tabs -->
+      <div class="flex overflow-x-auto no-scrollbar gap-2.5 pb-4 mb-6 justify-start md:justify-center">
+        <button data-game="catch" class="arcade-tab active-tab shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-gradient-to-r from-icy to-blush text-midnight shadow-lg cursor-pointer">
+          <span>❤️</span><span>1. Catch My Hearts</span>
+        </button>
+        <button data-game="quiz" class="arcade-tab shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 glass-card text-frost hover:bg-icy/15 cursor-pointer">
+          <span>💭</span><span>2. How Well Do You Know Me?</span>
+        </button>
+        <button data-game="lock" class="arcade-tab shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 glass-card text-frost hover:bg-icy/15 cursor-pointer">
+          <span>🔐</span><span>3. Unlock My Love</span>
+        </button>
+        <button data-game="date" class="arcade-tab shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 glass-card text-frost hover:bg-icy/15 cursor-pointer">
+          <span>⛄</span><span>4. Dream Winter Date</span>
+        </button>
+        <button data-game="puzzle" class="arcade-tab shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 glass-card text-frost hover:bg-icy/15 cursor-pointer">
+          <span>🧩</span><span>5. Love Memory Puzzle</span>
+        </button>
+      </div>
+
+      <!-- Arcade Viewport Container -->
+      <div class="glass-card frost-border rounded-3xl p-5 sm:p-8 md:p-10 min-h-[460px]">
+
+        <!-- GAME 1: CATCH MY HEARTS -->
+        <div id="game-panel-catch" class="arcade-panel">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-frost">Catch My Hearts ❤️</h3>
+              <p class="text-xs sm:text-sm text-icy/80">Slide or move the winter basket to catch 15 falling hearts! Each heart whispers a secret note.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-xl bg-midnight/70 border border-icy/30 text-xs sm:text-sm">
+                Caught: <span id="catch-score" class="font-bold text-blush text-base">0</span> / 15
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-midnight/70 border border-lavender/30 text-xs sm:text-sm">
+                Best: <span id="catch-best" class="font-bold text-icy">0</span>
+              </div>
+              <button id="catch-start-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-icy to-cyanice text-midnight font-semibold text-xs sm:text-sm hover:scale-105 transition cursor-pointer">
+                Start / Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating Caught Message Pill -->
+          <div class="h-9 flex items-center justify-center mb-2">
+            <div id="catch-toast" class="px-4 py-1 rounded-full bg-blush/20 border border-blush/40 text-blush text-xs sm:text-sm font-medium transition-all duration-300">
+              Move your mouse or finger across the snowy sky below! ❄️
+            </div>
+          </div>
+
+          <div class="relative w-full h-[340px] sm:h-[380px] rounded-2xl overflow-hidden border border-icy/25 bg-gradient-to-b from-[#081529] to-[#132c50] select-none touch-none">
+            <canvas id="catch-canvas" class="w-full h-full block"></canvas>
+            <!-- Win Overlay -->
+            <div id="catch-win-overlay" class="hidden absolute inset-0 bg-deepnight/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-5xl mb-3 animate-bounce">💖❄️🎉</div>
+              <h4 class="font-serif font-bold text-3xl text-blush mb-2">You Caught My Whole Heart!</h4>
+              <p class="text-sm sm:text-base text-frost/90 max-w-md mb-6">
+                "Just like in this game, Shosho, every piece of my heart always falls straight into your hands."
+              </p>
+              <button id="catch-replay-btn" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-icy to-blush text-midnight font-semibold text-sm hover:scale-105 transition cursor-pointer">
+                Play Again ❤️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 2: HOW WELL DO YOU KNOW ME? -->
+        <div id="game-panel-quiz" class="arcade-panel hidden">
+          <div class="max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="font-serif font-bold text-2xl sm:text-3xl text-frost">How Well Do You Know Me? 💭</h3>
+                <p class="text-xs sm:text-sm text-icy/80">10 sweet questions about us, winter nights, and my heart.</p>
+              </div>
+              <span id="quiz-progress-pill" class="px-3.5 py-1.5 rounded-full bg-midnight/70 border border-icy/30 text-xs font-semibold text-icy">
+                Question 1 / 10
+              </span>
+            </div>
+
+            <div id="quiz-body" class="bg-midnight/55 border border-icy/20 rounded-2xl p-6 sm:p-8">
+              <h4 id="quiz-question" class="font-serif text-xl sm:text-2xl text-frost font-semibold mb-6 leading-snug">
+                Loading question...
+              </h4>
+              <div id="quiz-options" class="grid grid-cols-1 gap-3"></div>
+              <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl bg-icy/10 border border-icy/25 text-sm text-icy"></div>
+            </div>
+
+            <div id="quiz-result" class="hidden text-center bg-midnight/65 border border-blush/35 rounded-2xl p-8">
+              <div class="text-5xl mb-3">👑💙</div>
+              <h4 id="quiz-result-title" class="font-serif font-bold text-3xl text-blush mb-2">Soulmate Level: 100%</h4>
+              <p id="quiz-result-score" class="text-icy font-semibold mb-4">You scored 10 / 10!</p>
+              <p id="quiz-result-msg" class="text-sm sm:text-base text-frost/90 max-w-lg mx-auto mb-6 leading-relaxed"></p>
+              <button id="quiz-restart-btn" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-icy to-blush text-midnight font-semibold text-sm hover:scale-105 transition cursor-pointer">
+                Take Quiz Again ✨
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 3: UNLOCK MY LOVE (Combination Lock) -->
+        <div id="game-panel-lock" class="arcade-panel hidden">
+          <div class="max-w-2xl mx-auto text-center">
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-frost mb-2">Unlock My Love 🔐</h3>
+            <p class="text-xs sm:text-sm text-icy/80 mb-8">Solve the 4 romantic winter clues below to discover the secret 4-digit passcode to my frozen vault.</p>
+
+            <!-- 4-Digit Interactive Combination Tumblers -->
+            <div class="inline-flex items-center gap-3 sm:gap-5 p-5 sm:p-6 rounded-3xl bg-midnight/75 border border-icy/35 shadow-xl mb-8">
+              <div class="flex flex-col items-center gap-2">
+                <button data-dial="0" data-dir="1" class="dial-btn w-12 h-8 rounded-lg bg-icy/15 hover:bg-icy/30 text-icy font-bold cursor-pointer">▲</button>
+                <div id="dial-val-0" class="w-14 h-16 sm:w-16 sm:h-20 rounded-2xl bg-deepnight border-2 border-icy/40 flex items-center justify-center font-serif font-bold text-3xl sm:text-4xl text-frost">0</div>
+                <button data-dial="0" data-dir="-1" class="dial-btn w-12 h-8 rounded-lg bg-icy/15 hover:bg-icy/30 text-icy font-bold cursor-pointer">▼</button>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <button data-dial="1" data-dir="1" class="dial-btn w-12 h-8 rounded-lg bg-icy/15 hover:bg-icy/30 text-icy font-bold cursor-pointer">▲</button>
+                <div id="dial-val-1" class="w-14 h-16 sm:w-16 sm:h-20 rounded-2xl bg-deepnight border-2 border-icy/40 flex items-center justify-center font-serif font-bold text-3xl sm:text-4xl text-frost">0</div>
+                <button data-dial="1" data-dir="-1" class="dial-btn w-12 h-8 rounded-lg bg-icy/15 hover:bg-icy/30 text-icy font-bold cursor-pointer">▼</button>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <button data-dial="2" data-dir="1" class="dial-btn w-12 h-8 rounded-lg bg-icy/15 hover:bg-icy/30 text-icy font-bold cursor-pointer">▲</button>
+                <div id="dial-val-2" class="w-14 h-16 sm:w-16 sm:h-20 rounded-2xl bg-deepnight border-2 border-icy/40 flex items-center justify-center font-serif font-bold text-3xl sm:text-4xl text-frost">0</div>
+                <button data-dial="2" data-dir="-1" class="dial-btn w-12 h-8 rounded-lg bg-icy/15 hover:bg-icy/30 text-icy font-bold cursor-pointer">▼</button>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <button data-dial="3" data-dir="1" class="dial-btn w-12 h-8 rounded-lg bg-icy/15 hover:bg-icy/30 text-icy font-bold cursor-pointer">▲</button>
+                <div id="dial-val-3" class="w-14 h-16 sm:w-16 sm:h-20 rounded-2xl bg-deepnight border-2 border-icy/40 flex items-center justify-center font-serif font-bold text-3xl sm:text-4xl text-frost">0</div>
+                <button data-dial="3" data-dir="-1" class="dial-btn w-12 h-8 rounded-lg bg-icy/15 hover:bg-icy/30 text-icy font-bold cursor-pointer">▼</button>
+              </div>
+            </div>
+
+            <!-- Clues Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-6">
+              <div class="p-4 rounded-2xl bg-midnight/50 border border-icy/20">
+                <span class="text-xs font-bold text-icy uppercase">Digit 1 & 2 • The Final Month</span>
+                <p class="text-sm text-frost/90 mt-1">Which calendar month is our final chapter of this year? (Two digits)</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-midnight/50 border border-icy/20">
+                <span class="text-xs font-bold text-blush uppercase">Digit 3 • You + Me = 1</span>
+                <p class="text-sm text-frost/90 mt-1">When two hearts beat together as one soul: You + Me = ?</p>
+              </div>
+              <div class="sm:col-span-2 p-4 rounded-2xl bg-midnight/50 border border-lavender/20 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-lavender uppercase">Digit 4 • Forever Turned Upright</span>
+                  <p class="text-sm text-frost/90 mt-1">Stand the infinity symbol (♾️) upright — which lucky number does it become?</p>
+                </div>
+                <button id="lock-hint-btn" class="px-3 py-1.5 rounded-full bg-lavender/20 text-lavender text-xs hover:bg-lavender/30 transition cursor-pointer">
+                  Need a Hint? 💡
+                </button>
+              </div>
+            </div>
+
+            <div id="lock-status-msg" class="text-sm text-icy mb-4 min-h-[24px]"></div>
+
+            <button id="unlock-vault-btn" class="px-8 py-3 rounded-full bg-gradient-to-r from-icy via-lavender to-blush text-midnight font-bold text-sm hover:scale-105 transition cursor-pointer">
+              Unlock My Heart 🔓
+            </button>
+
+            <!-- Unlocked Secret Letter -->
+            <div id="lock-unlocked-card" class="hidden mt-8 p-6 sm:p-8 rounded-2xl letter-paper text-left shadow-2xl border-2 border-blush">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-midnight/60">Secret Vault Unlocked ✨</span>
+                <span class="text-xl">💌</span>
+              </div>
+              <h4 class="font-serif font-bold text-2xl text-midnight mb-3">A Secret Whisper Just For Shosho</h4>
+              <p class="font-script text-2xl sm:text-3xl text-midnight/95 leading-relaxed">
+                "No lock in this world could ever keep my love away from you, Shosho. Even across miles and time zones, you hold the only key to my heart — today, tomorrow, and through every winter to come. ❤️"
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 4: BUILD OUR DREAM WINTER DATE -->
+        <div id="game-panel-date" class="arcade-panel hidden">
+          <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-8">
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-frost">Build Our Dream Winter Date ⛄</h3>
+              <p class="text-xs sm:text-sm text-icy/80">Choose every detail of our magical winter date together, and I'll generate our official keepsake pass!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+              <!-- Activity -->
+              <div class="bg-midnight/55 border border-icy/25 rounded-2xl p-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-icy mb-3">1. Main Winter Adventure</label>
+                <div class="space-y-2" id="date-activity-choices">
+                  <button data-choice="Playful Snowball Fight ❄️" class="date-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-icy/20 border border-icy text-frost font-medium cursor-pointer">❄️ Snowball Fight</button>
+                  <button data-choice="Cozy Movie Night Under One Blanket 🎬" class="date-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-icy/40 cursor-pointer">🎬 Cozy Movie Night</button>
+                  <button data-choice="Midnight Hot Chocolate Date ☕" class="date-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-icy/40 cursor-pointer">☕ Hot Chocolate Date</button>
+                  <button data-choice="Stargazing Under Winter Skies ✨" class="date-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-icy/40 cursor-pointer">✨ Watching Stars</button>
+                  <button data-choice="Building Our Own Snowman ⛄" class="date-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-icy/40 cursor-pointer">⛄ Building a Snowman</button>
+                </div>
+              </div>
+
+              <!-- Cozy Treat -->
+              <div class="bg-midnight/55 border border-blush/25 rounded-2xl p-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-blush mb-3">2. Sweet Winter Treat</label>
+                <div class="space-y-2" id="date-treat-choices">
+                  <button data-treat="Marshmallow Hot Cocoa & Cookies 🍪" class="treat-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-blush/20 border border-blush text-frost font-medium cursor-pointer">🍪 Cocoa & Warm Cookies</button>
+                  <button data-treat="Warm Cinnamon Crepes & Strawberries 🍓" class="treat-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-blush/40 cursor-pointer">🍓 Cinnamon Crepes</button>
+                  <button data-treat="Caramel Lattes & Fresh Croissants 🥐" class="treat-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-blush/40 cursor-pointer">🥐 Caramel Latte & Croissant</button>
+                  <button data-treat="Homemade Pasta Cooked Together 🍝" class="treat-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-blush/40 cursor-pointer">🍝 Homemade Dinner</button>
+                </div>
+              </div>
+
+              <!-- Romantic Extra -->
+              <div class="bg-midnight/55 border border-lavender/25 rounded-2xl p-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-lavender mb-3">3. Special Promise</label>
+                <div class="space-y-2" id="date-extra-choices">
+                  <button data-extra="Endless Forehead Kisses & Hand-Holding 🤝" class="extra-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-lavender/20 border border-lavender text-frost font-medium cursor-pointer">🤝 Endless Hand-Holding</button>
+                  <button data-extra="Taking 100 Silly Polaroid Photos 📸" class="extra-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-lavender/40 cursor-pointer">📸 Silly Polaroid Photos</button>
+                  <button data-extra="Slow Dancing in the Falling Snow 💃" class="extra-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-lavender/40 cursor-pointer">💃 Slow Dance in Snow</button>
+                  <button data-extra="Talking Until Sunrise Without Checking Phones 🌅" class="extra-opt w-full text-left px-3.5 py-2.5 rounded-xl text-sm bg-deepnight/60 border border-icy/15 text-frost/80 hover:border-lavender/40 cursor-pointer">🌅 Talking Until Sunrise</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Generated Personalized Date Card -->
+            <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-midnight via-[#193861] to-[#232954] border-2 border-icy/45 shadow-[0_15px_50px_rgba(189,235,255,0.2)] relative overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-icy/20 pb-4 mb-4">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-blush font-bold">Official Golden Winter Ticket 🎟️</span>
+                  <h4 class="font-serif font-bold text-2xl sm:text-3xl text-frost">Dream Date For Shosho & Her Boy</h4>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-icy/20 text-icy text-xs font-semibold">Redeemable Soon ❤️</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm mb-4">
+                <div class="p-3 rounded-xl bg-deepnight/50">
+                  <span class="text-xs text-icy/70 block">Adventure</span>
+                  <strong id="card-date-activity" class="text-frost">Playful Snowball Fight ❄️</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-deepnight/50">
+                  <span class="text-xs text-blush/80 block">Sweet Treat</span>
+                  <strong id="card-date-treat" class="text-frost">Marshmallow Hot Cocoa & Cookies 🍪</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-deepnight/50">
+                  <span class="text-xs text-lavender/80 block">Love Bonus</span>
+                  <strong id="card-date-extra" class="text-frost">Endless Forehead Kisses & Hand-Holding 🤝</strong>
+                </div>
+              </div>
+              <p class="font-serif italic text-base sm:text-lg text-icy/95 text-center">
+                "Consider this date officially booked in our future, my love. No expiration date — ever."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 5: THE LOVE MEMORY PUZZLE -->
+        <div id="game-panel-puzzle" class="arcade-panel hidden">
+          <div class="max-w-xl mx-auto text-center">
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-frost mb-2">The Love Memory Puzzle 🧩</h3>
+            <p class="text-xs sm:text-sm text-icy/80 mb-5">Tap any tile adjacent to the glowing snowflake space to piece our frozen heart together!</p>
+
+            <div class="flex items-center justify-center gap-4 mb-5">
+              <span class="px-4 py-1.5 rounded-full bg-midnight/70 border border-icy/30 text-xs text-icy">
+                Moves: <strong id="puzzle-moves" class="text-frost">0</strong>
+              </span>
+              <button id="puzzle-shuffle-btn" class="px-4 py-1.5 rounded-full bg-icy/20 hover:bg-icy/30 border border-icy/35 text-xs text-frost font-medium transition cursor-pointer">
+                Shuffle Tiles 🔀
+              </button>
+              <button id="puzzle-solve-btn" class="px-4 py-1.5 rounded-full bg-blush/20 hover:bg-blush/30 border border-blush/35 text-xs text-blush font-medium transition cursor-pointer">
+                Auto-Complete ✨
+              </button>
+            </div>
+
+            <!-- 3x3 Puzzle Board -->
+            <div id="puzzle-board" class="grid grid-cols-3 gap-2 w-72 h-72 sm:w-80 sm:h-80 mx-auto p-2.5 rounded-2xl bg-midnight/80 border-2 border-icy/35 shadow-2xl">
+              <!-- Tiles rendered via JS -->
+            </div>
+
+            <!-- Completion Reveal -->
+            <div id="puzzle-win-banner" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-r from-icy/20 via-blush/20 to-lavender/20 border border-blush/50">
+              <div class="text-3xl mb-2">❄️💙✨</div>
+              <p class="font-serif italic text-xl sm:text-2xl text-frost leading-relaxed">
+                "No matter how scattered life gets, I will always find my way back to you."
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. 🧊 OUR FROZEN MEMORY COLLECTION
+    ========================================================== -->
+    <section id="memories" class="py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1 rounded-full bg-icy/15 border border-icy/30 text-icy text-xs font-semibold tracking-widest uppercase mb-3">
+          🧊 Keepsakes Preserved In Frost
+        </span>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-frost">
+          Memories That Distance Can't Freeze
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-icy/85 max-w-2xl mx-auto">
+          Click any Polaroid to view it full-screen, or upload your favorite photos and late-night chat screenshots directly into our winter album!
+        </p>
+
+        <!-- Filter Tabs + Upload Button -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button data-mem-filter="all" class="mem-filter-btn px-4 py-2 rounded-full bg-icy text-midnight text-xs font-semibold cursor-pointer">All Memories</button>
+          <button data-mem-filter="polaroid" class="mem-filter-btn px-4 py-2 rounded-full glass-card text-frost text-xs font-medium hover:bg-icy/15 cursor-pointer">Snowy Frames ❄️</button>
+          <button data-mem-filter="chat" class="mem-filter-btn px-4 py-2 rounded-full glass-card text-frost text-xs font-medium hover:bg-icy/15 cursor-pointer">Our Conversations 💬</button>
+          <label class="px-4 py-2 rounded-full bg-blush/25 border border-blush/50 text-blush text-xs font-semibold hover:bg-blush/35 transition cursor-pointer inline-flex items-center gap-1.5">
+            <span>📸 Upload Photo / Screenshot</span>
+            <input type="file" id="memory-upload-input" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Featured Special Card -->
+      <div class="mb-10 p-6 sm:p-8 rounded-3xl glass-card frost-border text-center max-w-3xl mx-auto">
+        <span class="text-2xl">📸❄️</span>
+        <p class="font-serif italic text-xl sm:text-2xl text-frost mt-2">
+          "One day, these screens will become photographs of memories we made together in person."
+        </p>
+      </div>
+
+      <!-- Polaroid Gallery Grid -->
+      <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ♾️ OUR FOREVER PROMISES
+    ========================================================== -->
+    <section id="promises" class="py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-cyanice/15 border border-cyanice/35 text-cyanice text-xs font-semibold tracking-widest uppercase mb-3">
+          ♾️ Written In Unbreakable Ice
+        </span>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-frost">
+          Our Forever Promises
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-icy/85 max-w-xl mx-auto">
+          Tap each glowing ice crystal to illuminate a vow I make to you, Shosho.
+        </p>
+      </div>
+
+      <!-- 8 Glowing Ice Crystals Grid -->
+      <div id="promises-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Closing Promise Banner -->
+      <div class="mt-12 text-center max-w-3xl mx-auto p-7 sm:p-9 rounded-3xl glass-card frost-border">
+        <p class="font-serif italic text-xl sm:text-3xl text-icy leading-relaxed">
+          "Winter will end. Snow will melt. Years will pass. But my promise to love you will remain."
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. 🌙 OUR FUTURE DREAMS
+    ========================================================== -->
+    <section id="dreams" class="py-20 sm:py-28 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1 rounded-full bg-lavender/15 border border-lavender/35 text-lavender text-xs font-semibold tracking-widest uppercase mb-3">
+          🌙 Bucket List For Two
+        </span>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-frost">
+          Things We Still Have to Do Together
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-icy/85 max-w-xl mx-auto">
+          Click any dream card when we make it come true — our progress stays saved forever!
+        </p>
+
+        <!-- Dream Progress Bar -->
+        <div class="mt-6 max-w-md mx-auto">
+          <div class="flex justify-between text-xs text-icy mb-1.5">
+            <span>Dreams Fulfilled Together</span>
+            <span id="dreams-progress-text">0 / 9 Completed ✨</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-midnight/80 border border-icy/25 overflow-hidden">
+            <div id="dreams-progress-bar" class="h-full bg-gradient-to-r from-icy via-lavender to-blush w-0 transition-all duration-500"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dream Cards Grid -->
+      <div id="dreams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Add Custom Dream Input -->
+      <form id="add-dream-form" class="mt-8 max-w-lg mx-auto flex gap-2">
+        <input type="text" id="new-dream-input" placeholder="Add another dream to our bucket list..." class="flex-1 px-4 py-3 rounded-full bg-midnight/70 border border-icy/30 text-sm text-frost placeholder-frost/45 focus:outline-none focus:border-blush" />
+        <button type="submit" class="px-5 py-3 rounded-full bg-gradient-to-r from-icy to-blush text-midnight font-semibold text-xs sm:text-sm hover:scale-105 transition cursor-pointer shrink-0">
+          + Add Dream
+        </button>
+      </form>
+    </section>
+
+    <!-- =========================================================
+         8. 💗 THE RANDOM LOVE GENERATOR
+    ========================================================== -->
+    <section id="love-generator" class="py-20 sm:py-28 px-4 sm:px-6 max-w-4xl mx-auto">
+      <div class="glass-card frost-border rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+        <span class="inline-block px-4 py-1 rounded-full bg-blush/20 border border-blush/40 text-blush text-xs font-semibold tracking-widest uppercase mb-4">
+          💗 Instant Warmth Whenever You Miss Me
+        </span>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-frost mb-3">
+          A Little Pocket of My Love
+        </h2>
+        <p class="text-sm text-icy/80 max-w-lg mx-auto mb-8">
+          Whenever distance feels heavy or you just want a reminder of how much you mean to me, press the button below.
+        </p>
+
+        <!-- Display Box -->
+        <div class="min-h-[140px] flex flex-col items-center justify-center p-6 sm:p-8 rounded-2xl bg-deepnight/65 border border-blush/30 mb-8 relative">
+          <p id="love-quote-text" class="font-serif italic text-2xl sm:text-3xl text-frost leading-relaxed transition-all duration-300">
+            "If I could teleport anywhere, I'd choose your arms."
+          </p>
+          <span id="love-quote-counter" class="mt-3 text-xs text-icy/60">Love Note #1 of 65</span>
+        </div>
+
+        <button id="generate-love-btn" class="px-8 sm:px-10 py-4 rounded-full bg-gradient-to-r from-blush via-frost to-icy text-midnight font-bold text-sm sm:text-base tracking-wider uppercase shadow-[0_0_30px_rgba(255,214,231,0.5)] hover:shadow-[0_0_50px_rgba(255,214,231,0.85)] hover:scale-105 active:scale-95 transition-all cursor-pointer">
+          I NEED A LITTLE LOVE 💗
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. 🎁 SECRET SURPRISE
+    ========================================================== -->
+    <section id="surprise" class="py-20 sm:py-28 px-4 sm:px-6 max-w-4xl mx-auto text-center">
+      <span class="inline-block px-4 py-1 rounded-full bg-icy/15 border border-icy/35 text-icy text-xs font-semibold tracking-widest uppercase mb-4">
+        🎁 One Last Frozen Treasure
+      </span>
+      <h2 class="font-serif font-bold text-3xl sm:text-5xl text-frost mb-4">
+        Shosho, there's something I've been saving just for you...
+      </h2>
+      <p class="text-sm text-icy/80 mb-10">Tap the enchanted gift box below to unwrap what's inside.</p>
+
+      <!-- Interactive 3D-Styled Winter Gift Box -->
+      <div id="gift-box-wrapper" class="relative inline-block cursor-pointer group select-none my-4" role="button" tabindex="0" aria-label="Open secret gift box">
+        <!-- Orbiting Snowflakes Glow -->
+        <div class="absolute -inset-8 rounded-full bg-gradient-to-r from-icy/20 via-blush/20 to-lavender/20 blur-2xl group-hover:scale-110 transition-transform duration-500"></div>
+
+        <div class="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto flex flex-col items-center justify-end animate-float-slow">
+          <!-- Gift Lid -->
+          <div class="gift-lid relative z-20 w-48 sm:w-56 h-12 rounded-xl bg-gradient-to-r from-icy via-frost to-icy border-2 border-white/70 shadow-lg flex items-center justify-center">
+            <!-- Ribbon Bow -->
+            <div class="absolute -top-7 flex items-center justify-center">
+              <div class="w-10 h-8 rounded-full border-4 border-blush bg-blush/30 -rotate-12"></div>
+              <div class="w-10 h-8 rounded-full border-4 border-blush bg-blush/30 rotate-12 -ml-2"></div>
+            </div>
+            <div class="w-7 h-full bg-blush"></div>
+          </div>
+
+          <!-- Gift Base -->
+          <div class="relative z-10 w-44 sm:w-52 h-32 sm:h-36 rounded-b-2xl bg-gradient-to-b from-midnight to-[#0b1c36] border-2 border-icy/50 shadow-2xl flex items-center justify-center overflow-hidden">
+            <div class="w-7 h-full bg-blush/90"></div>
+            <div class="absolute inset-x-0 h-6 bg-blush/90"></div>
+            <span class="relative z-10 px-3 py-1 rounded-full bg-deepnight/90 border border-icy/40 text-xs font-semibold text-icy">
+              Tap to Open ✨
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revealed Secret Message Card -->
+      <div id="secret-surprise-reveal" class="hidden mt-10 max-w-2xl mx-auto p-8 sm:p-10 rounded-3xl glass-card-strong frost-border text-center transform transition-all duration-700">
+        <div class="text-4xl mb-4">💖❄️♾️</div>
+        <p class="font-serif italic text-xl sm:text-3xl text-frost leading-relaxed">
+          "If I had to live a thousand lifetimes, I would still search for you in every single one. I don't know what every tomorrow will bring, but I know who I want beside me when it arrives. You. Always you."
+        </p>
+        <div class="mt-5 text-blush font-script text-2xl sm:text-3xl">Forever yours, Shosho ❤️</div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. THE FINAL SCREEN (Starry Winter Night & Silhouettes)
+    ========================================================== -->
+    <footer id="finale" class="relative pt-24 pb-20 px-4 sm:px-6 overflow-hidden bg-gradient-to-b from-transparent via-[#071122] to-[#040914]">
+      <!-- Luminous Full Moon & Stars Backdrop -->
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-frost via-icy to-blush shadow-[0_0_80px_rgba(189,235,255,0.75)] flex items-center justify-center">
+          <span class="text-3xl sm:text-4xl">❄️</span>
+        </div>
+
+        <!-- Complete Closing Letter Verbatim -->
+        <div class="glass-card frost-border rounded-3xl p-7 sm:p-12 text-left sm:text-center max-w-3xl mx-auto mb-12">
+          <div class="font-serif text-lg sm:text-xl text-frost/95 space-y-4 leading-relaxed">
+            <p class="font-script text-3xl sm:text-4xl text-blush mb-4">To my Shosho,</p>
+
+            <p>This year is almost over, but my love story with you is nowhere near its ending.</p>
+
+            <p>Thank you for being my favorite person, my happiness, my comfort, and my beautiful reason to believe in forever.</p>
+
+            <p>I cannot wait for the day when there are no screens between us, no miles separating us, and no goodnight messages that end with wishing we were together.</p>
+
+            <p>Until then, let the snow remind you that even the coldest nights can be beautiful when we have someone to love.</p>
+
+            <p class="text-icy font-semibold">
+              I choose you today.<br>
+              I will choose you tomorrow.<br>
+              I will choose you in every season.<br>
+              I will choose you in every lifetime.
+            </p>
+
+            <p class="italic text-lavender">To infinity and beyond.</p>
+
+            <p class="pt-3 font-script text-3xl text-blush">
+              Forever yours, ❤️<br>
+              Your boy.
+            </p>
+          </div>
+        </div>
+
+        <!-- Final Glowing Emblem -->
+        <div class="my-10">
+          <h2 class="font-serif font-bold text-3xl sm:text-5xl md:text-6xl tracking-wider bg-gradient-to-r from-icy via-frost to-blush bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(189,235,255,0.65)]">
+            YOU + ME = FOREVER ♾️
+          </h2>
+        </div>
+
+        <!-- Artistic SVG Illustration: Two Silhouettes Standing Together Under Starry Snowy Sky -->
+        <div class="max-w-lg mx-auto mt-8 select-none pointer-events-none">
+          <svg viewBox="0 0 400 180" class="w-full h-auto drop-shadow-[0_0_25px_rgba(189,235,255,0.3)]">
+            <!-- Snowy Hill -->
+            <path d="M0,180 Q200,125 400,180 Z" fill="#0d1f3a"/>
+            <path d="M20,180 Q200,132 380,180 Z" fill="#BDEBFF" opacity="0.18"/>
+            <!-- Soft Glowing Heart Between Them -->
+            <path d="M200 94 C200 94 190 87 190 80 C190 76 193 73 196.5 73 C198.5 73 199.5 74.2 200 75.5 C200.5 74.2 201.5 73 203.5 73 C207 73 210 76 210 80 C210 87 200 94 200 94 Z" fill="#FFD6E7" opacity="0.9"/>
+            <!-- Left Silhouette (Him) -->
+            <circle cx="184" cy="96" r="8" fill="#07101f"/>
+            <path d="M174,152 L176,112 Q184,105 192,112 L194,152 Z" fill="#07101f"/>
+            <!-- Holding Hands Arm -->
+            <path d="M190,118 Q200,124 208,118" stroke="#07101f" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- Right Silhouette (Shosho) -->
+            <circle cx="215" cy="100" r="7.5" fill="#07101f"/>
+            <path d="M206,152 L209,114 Q215,108 221,114 L225,152 Z" fill="#07101f"/>
+            <!-- Twinkling Stars -->
+            <circle cx="80" cy="45" r="1.8" fill="#F8FCFF"/>
+            <circle cx="135" cy="28" r="2.2" fill="#BDEBFF"/>
+            <circle cx="268" cy="34" r="2" fill="#FFD6E7"/>
+            <circle cx="320" cy="55" r="1.6" fill="#F8FCFF"/>
+            <circle cx="155" cy="60" r="1.4" fill="#DCD6FF"/>
+            <circle cx="245" cy="58" r="1.5" fill="#BDEBFF"/>
+          </svg>
+        </div>
+
+        <p class="mt-6 text-xs text-icy/50 tracking-widest uppercase">
+          Made with endless love for Shosho • Every Winter, Every Lifetime ❄️💙
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MODALS (Letter Reader, Add New Letter, Memory Lightbox)
+  ========================================================== -->
+
+  <!-- Letter Reader Modal -->
+  <div id="letter-modal" class="hidden fixed inset-0 z-50 bg-deepnight/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl letter-paper p-7 sm:p-11 shadow-2xl border-2 border-icy">
+      <button id="close-letter-modal" class="sticky top-0 float-right w-9 h-9 rounded-full bg-midnight text-frost flex items-center justify-center text-sm font-bold hover:scale-110 transition cursor-pointer">✕</button>
+      <div class="text-xs font-bold uppercase tracking-widest text-midnight/60 mb-1" id="modal-letter-tag">Love Letter</div>
+      <h3 id="modal-letter-title" class="font-serif font-bold text-3xl sm:text-4xl text-midnight mb-6">Title</h3>
+      <div id="modal-letter-body" class="font-script text-2xl sm:text-3xl text-midnight/95 whitespace-pre-line leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Add New Letter Modal -->
+  <div id="add-letter-modal" class="hidden fixed inset-0 z-50 bg-deepnight/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl glass-card-strong p-6 sm:p-8 border border-icy/40">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif font-bold text-2xl text-frost">Seal a New Love Letter 💌</h3>
+        <button id="close-add-letter-modal" class="w-8 h-8 rounded-full bg-icy/15 text-frost flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <form id="new-letter-form" class="space-y-4">
+        <div>
+          <label class="block text-xs text-icy mb-1">Letter Title</label>
+          <input type="text" id="new-letter-title" required placeholder="e.g., Under the Same Winter Moon" class="w-full px-4 py-2.5 rounded-xl bg-deepnight/80 border border-icy/30 text-sm text-frost focus:outline-none focus:border-blush" />
+        </div>
+        <div>
+          <label class="block text-xs text-icy mb-1">Your Message for Shosho</label>
+          <textarea id="new-letter-content" rows="5" required placeholder="Write your heart out..." class="w-full px-4 py-2.5 rounded-xl bg-deepnight/80 border border-icy/30 text-sm text-frost focus:outline-none focus:border-blush"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-icy to-blush text-midnight font-bold text-sm hover:scale-[1.02] transition cursor-pointer">
+          Seal With Wax & Save ❄️
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Memory Lightbox Modal -->
+  <div id="memory-lightbox" class="hidden fixed inset-0 z-50 bg-deepnight/90 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="relative max-w-xl w-full bg-frost text-midnight p-4 sm:p-6 pb-8 rounded-2xl shadow-2xl">
+      <button id="close-lightbox-btn" class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-blush text-midnight font-bold shadow-lg flex items-center justify-center cursor-pointer">✕</button>
+      <div id="lightbox-visual" class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-midnight flex items-center justify-center mb-4"></div>
+      <p id="lightbox-caption" class="font-script text-2xl sm:text-3xl text-center text-midnight"></p>
+      <p id="lightbox-date" class="text-xs text-center text-midnight/60 uppercase tracking-widest mt-1"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------------------------------------------------------
+         0. CUSTOM LOADING TRANSITION
+      --------------------------------------------------------- */
+      const loaderScreen = document.getElementById('loading-screen');
+      const loaderBar = document.getElementById('loader-bar');
+      const topNav = document.getElementById('top-nav');
+
+      let loadPct = 0;
+      const loadInterval = setInterval(() => {
+        loadPct += 25;
+        loaderBar.style.width = `${Math.min(loadPct, 100)}%`;
+        if (loadPct >= 100) {
+          clearInterval(loadInterval);
+          setTimeout(() => {
+            loaderScreen.classList.add('opacity-0', 'pointer-events-none');
+            topNav.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            setTimeout(() => loaderScreen.remove(), 1000);
+          }, 350);
+        }
+      }, 220);
+
+      /* ---------------------------------------------------------
+         1. FULLSCREEN SNOWFALL & HEART PARTICLE ENGINE + BURSTS
+      --------------------------------------------------------- */
+      const snowCanvas = document.getElementById('snow-canvas');
+      const snowCtx = snowCanvas.getContext('2d');
+      const burstCanvas = document.getElementById('burst-canvas');
+      const burstCtx = burstCanvas.getContext('2d');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let snowCount = width < 640 ? 55 : 95;
+      let snowflakes = [];
+      let burstParticles = [];
+
+      function resizeCanvases() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        snowCanvas.width = width;
+        snowCanvas.height = height;
+        burstCanvas.width = width;
+        burstCanvas.height = height;
+      }
+      resizeCanvases();
+      window.addEventListener('resize', resizeCanvases);
+
+      function createSnowflakes(count) {
+        snowflakes = [];
+        for (let i = 0; i < count; i++) {
+          snowflakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 3.2 + 1,
+            speedY: Math.random() * 1.1 + 0.35,
+            speedX: (Math.random() - 0.5) * 0.6,
+            alpha: Math.random() * 0.65 + 0.25,
+            isHeart: Math.random() < 0.08 // Subtle heart particles mixed with snow
+          });
+        }
+      }
+      createSnowflakes(snowCount);
+
+      function drawMiniHeart(ctx, x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(x - size, y - size, x - size * 1.6, y + size * 0.4, x, y + size * 1.4);
+        ctx.bezierCurveTo(x + size * 1.6, y + size * 0.4, x + size, y - size, x, y);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function triggerCelebrationBurst(originX = width / 2, originY = height / 2, amount = 55) {
+        const colors = ['#BDEBFF', '#FFD6E7', '#DCD6FF', '#F8FCFF', '#A5E8F5'];
+        for (let i = 0; i < amount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6.5 + 2;
+          burstParticles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: Math.random() * 6 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            isHeart: Math.random() < 0.55
+          });
+        }
+      }
+
+      function animateParticles() {
+        // Gentle Snow & Floating Hearts
+        snowCtx.clearRect(0, 0, width, height);
+        for (const f of snowflakes) {
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(f.y * 0.01) * 0.25;
+          if (f.y > height + 10) {
+            f.y = -10;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 10) f.x = -10;
+          if (f.x < -10) f.x = width + 10;
+
+          if (f.isHeart) {
+            drawMiniHeart(snowCtx, f.x, f.y, f.r * 1.8, '#FFD6E7', f.alpha * 0.85);
+          } else {
+            snowCtx.save();
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            snowCtx.fillStyle = `rgba(248, 252, 255, ${f.alpha})`;
+            snowCtx.shadowBlur = 8;
+            snowCtx.shadowColor = '#BDEBFF';
+            snowCtx.fill();
+            snowCtx.restore();
+          }
+        }
+
+        // Celebratory Burst Layer
+        burstCtx.clearRect(0, 0, width, height);
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12; // subtle gravity
+          p.alpha -= 0.014;
+          if (p.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          if (p.isHeart) {
+            drawMiniHeart(burstCtx, p.x, p.y, p.size, p.color, p.alpha);
+          } else {
+            burstCtx.save();
+            burstCtx.globalAlpha = p.alpha;
+            burstCtx.fillStyle = p.color;
+            burstCtx.beginPath();
+            burstCtx.arc(p.x, p.y, p.size * 0.6, 0, Math.PI * 2);
+            burstCtx.fill();
+            burstCtx.restore();
+          }
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      // Snow Intensity Toggle
+      const snowToggleBtn = document.getElementById('snow-toggle-btn');
+      const snowModeLabel = document.getElementById('snow-mode-label');
+      let snowMode = 'normal';
+      snowToggleBtn.addEventListener('click', () => {
+        if (snowMode === 'normal') {
+          snowMode = 'blizzard';
+          snowModeLabel.textContent = 'Gentle';
+          createSnowflakes(width < 640 ? 110 : 180);
+        } else {
+          snowMode = 'normal';
+          snowModeLabel.textContent = 'Blizzard';
+          createSnowflakes(width < 640 ? 55 : 95);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         AMBIENT WINTER MUSIC BOX (Web Audio API - Muted Default)
+      --------------------------------------------------------- */
+      let audioCtx = null;
+      let musicPlaying = false;
+      let melodyTimer = null;
+      const musicBtn = document.getElementById('music-toggle-btn');
+      const musicIcon = document.getElementById('music-icon');
+      const musicLabel = document.getElementById('music-label');
+
+      // Gentle pentatonic winter lullaby frequencies (C5, D5, E5, G5, A5, C6, B5, G5)
+      const lullabyNotes = [523.25, 659.25, 783.99, 987.77, 1046.50, 783.99, 659.25, 587.33, 659.25, 783.99, 659.25, 523.25];
+      let noteIndex = 0;
+
+      function playMusicBoxChime(freq) {
+        if (!audioCtx || !musicPlaying) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.0);
+      }
+
+      musicBtn.addEventListener('click', () => {
+        musicPlaying = !musicPlaying;
+        if (musicPlaying) {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          musicIcon.textContent = '🎵';
+          musicLabel.textContent = 'Winter Melody';
+          playMusicBoxChime(lullabyNotes[noteIndex % lullabyNotes.length]);
+          noteIndex++;
+          melodyTimer = setInterval(() => {
+            playMusicBoxChime(lullabyNotes[noteIndex % lullabyNotes.length]);
+            noteIndex++;
+          }, 1250);
+        } else {
+          musicIcon.textContent = '🔇';
+          musicLabel.textContent = 'Music Off';
+          clearInterval(melodyTimer);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         2. GRAND WELCOME INTERACTION
+      --------------------------------------------------------- */
+      const enterWorldBtn = document.getElementById('enter-world-btn');
+      const greetingBanner = document.getElementById('personal-greeting-banner');
+
+      enterWorldBtn.addEventListener('click', (e) => {
+        const rect = enterWorldBtn.getBoundingClientRect();
+        triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 75);
+        greetingBanner.classList.remove('hidden');
+        setTimeout(() => {
+          document.getElementById('countdown').scrollIntoView({ behavior: 'smooth' });
+        }, 1150);
+      });
+
+      /* ---------------------------------------------------------
+         3. REAL-TIME NEW YEAR'S EVE COUNTDOWN
+      --------------------------------------------------------- */
+      function updateCountdown() {
+        const now = new Date();
+        // Target the upcoming Jan 1st 00:00:00 (end of December)
+        const targetYear = now.getFullYear() + 1;
+        const newYearsEve = new Date(`January 1, ${targetYear} 00:00:00`);
+        const diff = Math.max(0, newYearsEve - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ---------------------------------------------------------
+         4. OUR LOVE LETTERS ("Letters Frozen in Time")
+      --------------------------------------------------------- */
+      const defaultLetters = [
+        {
+          id: 'l1',
+          tag: 'Letter 1 • Frozen in Frost',
+          title: 'To My Winter Princess',
+          body: `My sweetest Shosho,
+
+If I could choose one place in this entire world to spend the coldest winter, I would choose wherever you are. I don't need a fireplace, warm blankets, or a perfect winter night. Your presence would be enough to make everything feel warm.
+
+Distance may keep my arms from holding you right now, but it will never stop my heart from choosing you.
+
+You are my favorite person, my safest feeling, and the most beautiful part of my days.
+
+Forever yours. ❤️`
+        },
+        {
+          id: 'l2',
+          tag: 'Letter 2 • December Chapter',
+          title: 'December Is Not Goodbye',
+          body: `My love,
+
+Here we are, approaching the final month of another year together. It's crazy how quickly time passes, but one thing remains unchanged: I still want you.
+
+This December isn't the end of our celebrations. It's a reminder of everything we've survived, everything we've shared, and everything we still dream of experiencing together.
+
+I want to celebrate countless Decembers with you. I want to watch the snow with you, hold your hands, steal your kisses, and make memories that distance could never give us.
+
+The calendar may turn another page, but my heart will never turn away from you.
+
+I love you, Shosho. Always. 💙`
+        },
+        {
+          id: 'l3',
+          tag: 'Letter 3 • Eternal Vow',
+          title: 'My Forever Promise',
+          body: `Dear Shosho,
+
+I cannot promise that every day will be perfect. I cannot promise that we'll never disagree or that life will always be easy.
+
+But I promise to keep choosing you.
+
+I promise to listen, understand, respect, support, and appreciate you.
+
+I promise to celebrate your happiness, stand beside you during difficult days, and never let distance make you question how special you are to me.
+
+I don't want a temporary love story. I want a lifetime of little moments with you.
+
+My love has no expiration date, no final chapter, and no limit.
+
+I love you beyond infinity. ♾️`
+        },
+        {
+          id: 'l4',
+          tag: 'Letter 4 • Across The Miles',
+          title: 'When I Miss You',
+          body: `My favorite girl,
+
+Sometimes I wish distance was something I could simply switch off.
+
+I wish I could knock on your door, surprise you with flowers, hug you from behind, and tell you that everything is going to be okay.
+
+Until that day comes, remember that somewhere in this world, someone is smiling because you exist.
+
+That someone is me.
+
+Whenever you miss me, come back here. Let these words remind you that you're loved, wanted, appreciated, and never forgotten.`
+        }
+      ];
+
+      let letters = JSON.parse(localStorage.getItem('shosho_letters') || 'null') || defaultLetters;
+      const lettersGrid = document.getElementById('letters-grid');
+      const letterModal = document.getElementById('letter-modal');
+
+      function renderLetters() {
+        lettersGrid.innerHTML = '';
+        letters.forEach((letter, idx) => {
+          const card = document.createElement('div');
+          card.className = 'envelope-card group relative rounded-3xl glass-card frost-border p-6 pt-12 text-center cursor-pointer hover:-translate-y-2 transition-all duration-300 overflow-hidden';
+          card.innerHTML = `
+            <!-- Envelope Top Flap Visual -->
+            <div class="envelope-flap absolute top-0 inset-x-0 h-14 bg-gradient-to-b from-icy/35 to-transparent border-b border-icy/25 flex items-end justify-center pb-2">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blush to-pink-300 text-midnight shadow-md flex items-center justify-center text-sm font-bold">
+                ❤️
+              </div>
+            </div>
+            <span class="text-[11px] uppercase tracking-widest text-icy/75 block mt-3">${letter.tag || `Letter ${idx + 1}`}</span>
+            <h3 class="font-serif font-bold text-2xl text-frost mt-2 mb-3 group-hover:text-blush transition-colors">${letter.title}</h3>
+            <p class="text-xs text-frost/70 line-clamp-2 italic mb-5">"${letter.body.slice(0, 72)}..."</p>
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-icy/15 text-icy text-xs font-semibold group-hover:bg-blush group-hover:text-midnight transition">
+              Open Envelope 💌
+            </span>
+          `;
+          card.addEventListener('click', () => {
+            document.getElementById('modal-letter-tag').textContent = letter.tag || 'For Shosho';
+            document.getElementById('modal-letter-title').textContent = letter.title;
+            document.getElementById('modal-letter-body').textContent = letter.body;
+            letterModal.classList.remove('hidden');
+          });
+          lettersGrid.appendChild(card);
+        });
+      }
+      renderLetters();
+
+      document.getElementById('close-letter-modal').addEventListener('click', () => letterModal.classList.add('hidden'));
+      letterModal.addEventListener('click', (e) => {
+        if (e.target === letterModal) letterModal.classList.add('hidden');
+      });
+
+      // Add New Letter Modal
+      const addLetterModal = document.getElementById('add-letter-modal');
+      document.getElementById('open-add-letter-btn').addEventListener('click', () => addLetterModal.classList.remove('hidden'));
+      document.getElementById('close-add-letter-modal').addEventListener('click', () => addLetterModal.classList.add('hidden'));
+      document.getElementById('new-letter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('new-letter-title').value.trim();
+        const body = document.getElementById('new-letter-content').value.trim();
+        if (!title || !body) return;
+        letters.push({
+          id: 'custom_' + Date.now(),
+          tag: `Letter ${letters.length + 1} • New Memory`,
+          title,
+          body
+        });
+        localStorage.setItem('shosho_letters', JSON.stringify(letters));
+        renderLetters();
+        e.target.reset();
+        addLetterModal.classList.add('hidden');
+        triggerCelebrationBurst(width / 2, height / 2, 40);
+      });
+
+      /* ---------------------------------------------------------
+         5. OUR PRIVATE LOVE ARCADE (5 Games)
+      --------------------------------------------------------- */
+      const arcadeTabs = document.querySelectorAll('.arcade-tab');
+      const arcadePanels = document.querySelectorAll('.arcade-panel');
+
+      arcadeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.game;
+          arcadeTabs.forEach(t => {
+            t.className = 'arcade-tab shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 glass-card text-frost hover:bg-icy/15 cursor-pointer';
+          });
+          tab.className = 'arcade-tab active-tab shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-gradient-to-r from-icy to-blush text-midnight shadow-lg cursor-pointer';
+
+          arcadePanels.forEach(p => p.classList.add('hidden'));
+          document.getElementById(`game-panel-${target}`).classList.remove('hidden');
+          if (target === 'catch') resizeCatchCanvas();
+        });
+      });
+
+      /* --- GAME 1: CATCH MY HEARTS --- */
+      const catchCanvas = document.getElementById('catch-canvas');
+      const catchCtx = catchCanvas.getContext('2d');
+      const catchScoreEl = document.getElementById('catch-score');
+      const catchBestEl = document.getElementById('catch-best');
+      const catchToastEl = document.getElementById('catch-toast');
+      const catchWinOverlay = document.getElementById('catch-win-overlay');
+
+      let catchBest = parseInt(localStorage.getItem('shosho_catch_best') || '0', 10);
+      catchBestEl.textContent = catchBest;
+
+      const miniHeartNotes = [
+        "You're my favorite thought! ❤️",
+        "Sending you a warm winter hug 🤗",
+        "My heart beats for Shosho 💙",
+        "You make every cold day warm ❄️",
+        "Can't wait to hold your hand 🤝",
+        "You are my safest place ✨",
+        "I love your smile so much 😊",
+        "Forever my winter princess 👑",
+        "Distance means nothing to us ♾️",
+        "One step closer to our hug 💕"
+      ];
+
+      let catchGame = {
+        running: false,
+        score: 0,
+        basketX: 150,
+        basketW: 78,
+        items: [],
+        spawnTimer: 0
+      };
+
+      function resizeCatchCanvas() {
+        const rect = catchCanvas.parentElement.getBoundingClientRect();
+        catchCanvas.width = rect.width || 600;
+        catchCanvas.height = rect.height || 360;
+        catchGame.basketX = catchCanvas.width / 2;
+      }
+
+      function startCatchGame() {
+        resizeCatchCanvas();
+        catchGame.running = true;
+        catchGame.score = 0;
+        catchGame.items = [];
+        catchScoreEl.textContent = '0';
+        catchWinOverlay.classList.add('hidden');
+        catchToastEl.textContent = "Catch 15 falling hearts! 💗";
+      }
+
+      document.getElementById('catch-start-btn').addEventListener('click', startCatchGame);
+      document.getElementById('catch-replay-btn').addEventListener('click', startCatchGame);
+
+      function moveBasket(clientX) {
+        const rect = catchCanvas.getBoundingClientRect();
+        const relX = clientX - rect.left;
+        catchGame.basketX = Math.max(catchGame.basketW / 2, Math.min(catchCanvas.width - catchGame.basketW / 2, relX));
+      }
+
+      catchCanvas.addEventListener('mousemove', (e) => moveBasket(e.clientX));
+      catchCanvas.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) moveBasket(e.touches[0].clientX);
+      }, { passive: true });
+
+      function loopCatchGame() {
+        if (catchGame.running) {
+          const cw = catchCanvas.width;
+          const ch = catchCanvas.height;
+          catchCtx.clearRect(0, 0, cw, ch);
+
+          catchGame.spawnTimer++;
+          if (catchGame.spawnTimer % 36 === 0) {
+            catchGame.items.push({
+              x: Math.random() * (cw - 40) + 20,
+              y: -20,
+              speed: Math.random() * 2.2 + 2.1,
+              size: 14
+            });
+          }
+
+          // Draw Basket
+          const bx = catchGame.basketX - catchGame.basketW / 2;
+          const by = ch - 44;
+          catchCtx.save();
+          catchCtx.fillStyle = '#BDEBFF';
+          catchCtx.shadowBlur = 15;
+          catchCtx.shadowColor = '#BDEBFF';
+          catchCtx.beginPath();
+          catchCtx.roundRect(bx, by, catchGame.basketW, 24, [4, 4, 14, 14]);
+          catchCtx.fill();
+          catchCtx.fillStyle = '#142D4E';
+          catchCtx.font = 'bold 11px sans-serif';
+          catchCtx.textAlign = 'center';
+          catchCtx.fillText('SHOSHO ❤️', catchGame.basketX, by + 16);
+          catchCtx.restore();
+
+          // Update & Draw Falling Hearts
+          for (let i = catchGame.items.length - 1; i >= 0; i--) {
+            const item = catchGame.items[i];
+            item.y += item.speed;
+            drawMiniHeart(catchCtx, item.x, item.y, item.size, '#FFD6E7', 1);
+
+            // Check Catch Collision
+            if (item.y + 14 >= by && item.y <= by + 26 && Math.abs(item.x - catchGame.basketX) <= catchGame.basketW / 2 + 10) {
+              catchGame.items.splice(i, 1);
+              catchGame.score++;
+              catchScoreEl.textContent = catchGame.score;
+              if (catchGame.score > catchBest) {
+                catchBest = catchGame.score;
+                catchBestEl.textContent = catchBest;
+                localStorage.setItem('shosho_catch_best', String(catchBest));
+              }
+              catchToastEl.textContent = miniHeartNotes[catchGame.score % miniHeartNotes.length];
+
+              if (catchGame.score >= 15) {
+                catchGame.running = false;
+                catchWinOverlay.classList.remove('hidden');
+                triggerCelebrationBurst(width / 2, height / 2, 65);
+              }
+              continue;
+            }
+
+            if (item.y > ch + 20) {
+              catchGame.items.splice(i, 1);
+            }
+          }
+        }
+        requestAnimationFrame(loopCatchGame);
+      }
+      startCatchGame();
+      loopCatchGame();
+
+      /* --- GAME 2: HOW WELL DO YOU KNOW ME? (10 Questions) --- */
+      const quizQuestions = [
+        {
+          q: "1. What is the single warmest thing in the world to me during winter?",
+          opts: ["A giant fireplace", "Your voice and your presence, Shosho ❤️", "Three layers of blankets", "Hot coffee"],
+          ans: 1,
+          note: "Even in the coldest snowstorm, just thinking of you warms my entire soul."
+        },
+        {
+          q: "2. What does December represent in our love story?",
+          opts: ["The end of our celebrations", "Just another beautiful page in our forever 📖", "Time to hibernate", "Nothing special"],
+          ans: 1,
+          note: "December is never goodbye — it's only one chapter of a lifetime with you."
+        },
+        {
+          q: "3. If I could teleport anywhere right this second, where would I appear?",
+          opts: ["A snowy mountain peak", "Right into your arms 🤗", "A tropical beach", "Paris"],
+          ans: 1,
+          note: "Nowhere on Earth compares to holding you close."
+        },
+        {
+          q: "4. Who is my favorite notification every single day?",
+          opts: ["Weather updates", "Shosho's name lighting up my screen 📱💕", "News alerts", "Game invites"],
+          ans: 1,
+          note: "Seeing your name pop up instantly makes my whole day brighter."
+        },
+        {
+          q: "5. What happens when we face difficult days or distance?",
+          opts: ["We give up", "I keep choosing you, listening, and standing beside you 💙", "We ignore it", "We wait for summer"],
+          ans: 1,
+          note: "My choice is always you — on easy days and hard days alike."
+        },
+        {
+          q: "6. Which winter date sounds most like us?",
+          opts: ["Watching snowfall while holding hands & sharing hot cocoa ☕❄️", "Standing in separate corners", "Checking our phones in silence", "Rushing home early"],
+          ans: 0,
+          note: "Every simple moment becomes magic when I'm with you."
+        },
+        {
+          q: "7. How long is the expiration date on my love for you?",
+          opts: ["Until next December", "10 years", "No expiration date — beyond infinity ♾️", "Until the snow melts"],
+          ans: 2,
+          note: "My love has no limit, no final chapter, and no end."
+        },
+        {
+          q: "8. When I miss you late at night, what do I wish I could do?",
+          opts: ["Knock on your door with flowers & hug you from behind 💐", "Go straight to sleep", "Watch TV", "Count snowflakes"],
+          ans: 0,
+          note: "One day soon, there won't be any screens or miles between us."
+        },
+        {
+          q: "9. Who is my safest feeling and favorite person in every universe?",
+          opts: ["A superhero", "You, my sweet Shosho 👑", "A movie star", "Santa Claus"],
+          ans: 1,
+          note: "In every timeline and every universe, I would still find and choose you."
+        },
+        {
+          q: "10. Complete our equation: YOU + ME = ?",
+          opts: ["A winter memory", "FOREVER ♾️❤️", "Just this year", "A long distance"],
+          ans: 1,
+          note: "You + Me = Forever. Always."
+        }
+      ];
+
+      let quizIdx = 0;
+      let quizScore = 0;
+      const quizQuestionEl = document.getElementById('quiz-question');
+      const quizOptionsEl = document.getElementById('quiz-options');
+      const quizFeedbackEl = document.getElementById('quiz-feedback');
+      const quizProgressEl = document.getElementById('quiz-progress-pill');
+      const quizBodyEl = document.getElementById('quiz-body');
+      const quizResultEl = document.getElementById('quiz-result');
+
+      function renderQuizQuestion() {
+        const item = quizQuestions[quizIdx];
+        quizProgressEl.textContent = `Question ${quizIdx + 1} / ${quizQuestions.length}`;
+        quizQuestionEl.textContent = item.q;
+        quizFeedbackEl.classList.add('hidden');
+        quizOptionsEl.innerHTML = '';
+
+        item.opts.forEach((optText, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-5 py-3.5 rounded-xl bg-deepnight/70 border border-icy/25 text-sm sm:text-base text-frost hover:border-blush hover:bg-blush/15 transition cursor-pointer';
+          btn.textContent = optText;
+          btn.addEventListener('click', () => handleQuizAnswer(i, btn));
+          quizOptionsEl.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(selectedIdx, btnEl) {
+        const item = quizQuestions[quizIdx];
+        const allBtns = quizOptionsEl.querySelectorAll('button');
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedIdx === item.ans) {
+          quizScore++;
+          btnEl.classList.add('!bg-icy/30', '!border-icy', 'font-semibold');
+          quizFeedbackEl.innerHTML = `✨ <strong>Spot on, my love!</strong> ${item.note}`;
+        } else {
+          btnEl.classList.add('!bg-blush/25', '!border-blush');
+          allBtns[item.ans].classList.add('!bg-icy/25', '!border-icy');
+          quizFeedbackEl.innerHTML = `💕 <strong>Close!</strong> ${item.note}`;
+        }
+        quizFeedbackEl.classList.remove('hidden');
+
+        setTimeout(() => {
+          quizIdx++;
+          if (quizIdx < quizQuestions.length) {
+            renderQuizQuestion();
+          } else {
+            quizBodyEl.classList.add('hidden');
+            quizResultEl.classList.remove('hidden');
+            document.getElementById('quiz-result-score').textContent = `You scored ${quizScore} out of ${quizQuestions.length}!`;
+            document.getElementById('quiz-result-msg').textContent =
+              quizScore >= 8
+                ? "You know my heart inside and out, Shosho! Every answer proves how deeply connected our souls are across the miles. ❤️"
+                : "Whether you got 1 or 10 right, you already hold 100% of my heart forever and always! 💙";
+            triggerCelebrationBurst(width / 2, height / 2, 50);
+          }
+        }, 1650);
+      }
+
+      document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+        quizIdx = 0;
+        quizScore = 0;
+        quizResultEl.classList.add('hidden');
+        quizBodyEl.classList.remove('hidden');
+        renderQuizQuestion();
+      });
+      renderQuizQuestion();
+
+      /* --- GAME 3: UNLOCK MY LOVE (Combination Lock: 1-2-1-8) --- */
+      const dials = [0, 0, 0, 0];
+      document.querySelectorAll('.dial-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.dial, 10);
+          const dir = parseInt(btn.dataset.dir, 10);
+          dials[idx] = (dials[idx] + dir + 10) % 10;
+          document.getElementById(`dial-val-${idx}`).textContent = dials[idx];
+        });
+      });
+
+      document.getElementById('lock-hint-btn').addEventListener('click', () => {
+        document.getElementById('lock-status-msg').textContent =
+          "💡 Hint: December is month 12 (1, 2), You + Me = 1 heart (1), and ♾️ upright is 8!";
+      });
+
+      document.getElementById('unlock-vault-btn').addEventListener('click', () => {
+        const code = dials.join('');
+        const statusEl = document.getElementById('lock-status-msg');
+        if (code === '1218') {
+          statusEl.textContent = "🎉 Passcode Accepted! My heart is unlocked for you!";
+          document.getElementById('lock-unlocked-card').classList.remove('hidden');
+          triggerCelebrationBurst(width / 2, height / 2, 60);
+        } else {
+          statusEl.textContent = `❄️ ${code} didn't unfreeze the lock yet — check the clues and try again!`;
+        }
+      });
+
+      /* --- GAME 4: BUILD OUR DREAM WINTER DATE --- */
+      function bindOptionGroup(selector, targetId) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => {
+              b.className = b.className.replace(/bg-(icy|blush|lavender)\/20 border-(icy|blush|lavender) text-frost font-medium/g, 'bg-deepnight/60 border-icy/15 text-frost/80');
+            });
+            btn.classList.remove('bg-deepnight/60', 'border-icy/15', 'text-frost/80');
+            btn.classList.add('bg-icy/20', 'border-icy', 'text-frost', 'font-medium');
+            const val = btn.dataset.choice || btn.dataset.treat || btn.dataset.extra;
+            document.getElementById(targetId).textContent = val;
+          });
+        });
+      }
+      bindOptionGroup('.date-opt', 'card-date-activity');
+      bindOptionGroup('.treat-opt', 'card-date-treat');
+      bindOptionGroup('.extra-opt', 'card-date-extra');
+
+      /* --- GAME 5: THE LOVE MEMORY PUZZLE (3x3 Sliding Tile) --- */
+      const puzzleBoardEl = document.getElementById('puzzle-board');
+      const puzzleMovesEl = document.getElementById('puzzle-moves');
+      const puzzleWinBanner = document.getElementById('puzzle-win-banner');
+
+      const tileSymbols = [
+        { num: 1, icon: '❄️', label: 'First Snow' },
+        { num: 2, icon: '💙', label: 'My Heart' },
+        { num: 3, icon: '🌙', label: 'Winter Moon' },
+        { num: 4, icon: '💌', label: 'Love Letter' },
+        { num: 5, icon: '👑', label: 'Shosho' },
+        { num: 6, icon: '✨', label: 'Starlight' },
+        { num: 7, icon: '🤗', label: 'Warm Hug' },
+        { num: 8, icon: '♾️', label: 'Forever' },
+        { num: 0, icon: '', label: '' } // Empty slot
+      ];
+
+      let puzzleState = [1, 2, 3, 4, 5, 6, 7, 0, 8]; // Starts 1 move away or shuffled
+      let puzzleMoves = 0;
+
+      function shufflePuzzle() {
+        puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        // Perform 25 valid random moves so it's always 100% solvable
+        for (let step = 0; step < 25; step++) {
+          const emptyIdx = puzzleState.indexOf(0);
+          const row = Math.floor(emptyIdx / 3);
+          const col = emptyIdx % 3;
+          const neighbors = [];
+          if (row > 0) neighbors.push(emptyIdx - 3);
+          if (row < 2) neighbors.push(emptyIdx + 3);
+          if (col > 0) neighbors.push(emptyIdx - 1);
+          if (col < 2) neighbors.push(emptyIdx + 1);
+          const swapWith = neighbors[Math.floor(Math.random() * neighbors.length)];
+          [puzzleState[emptyIdx], puzzleState[swapWith]] = [puzzleState[swapWith], puzzleState[emptyIdx]];
+        }
+        puzzleMoves = 0;
+        puzzleMovesEl.textContent = '0';
+        puzzleWinBanner.classList.add('hidden');
+        renderPuzzle();
+      }
+
+      function renderPuzzle() {
+        puzzleBoardEl.innerHTML = '';
+        puzzleState.forEach((val, idx) => {
+          const tileInfo = tileSymbols.find(t => t.num === val);
+          const tileBtn = document.createElement('button');
+          if (val === 0) {
+            tileBtn.className = 'rounded-xl bg-deepnight/60 border border-dashed border-icy/25 flex items-center justify-center text-icy/30 text-xs';
+            tileBtn.innerHTML = '❄️';
+          } else {
+            tileBtn.className = 'rounded-xl bg-gradient-to-br from-[#1b3d69] to-[#112645] border border-icy/40 flex flex-col items-center justify-center p-1 hover:border-blush hover:scale-[1.03] transition cursor-pointer shadow-md';
+            tileBtn.innerHTML = `
+              <span class="text-xl sm:text-2xl">${tileInfo.icon}</span>
+              <span class="text-[10px] font-semibold text-frost/90 mt-0.5">${tileInfo.label}</span>
+            `;
+            tileBtn.addEventListener('click', () => movePuzzleTile(idx));
+          }
+          puzzleBoardEl.appendChild(tileBtn);
+        });
+      }
+
+      function movePuzzleTile(idx) {
+        const emptyIdx = puzzleState.indexOf(0);
+        const r1 = Math.floor(idx / 3), c1 = idx % 3;
+        const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
+        if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
+          [puzzleState[idx], puzzleState[emptyIdx]] = [puzzleState[emptyIdx], puzzleState[idx]];
+          puzzleMoves++;
+          puzzleMovesEl.textContent = String(puzzleMoves);
+          renderPuzzle();
+          checkPuzzleSolved();
+        }
+      }
+
+      function checkPuzzleSolved() {
+        const solved = puzzleState.every((v, i) => v === (i === 8 ? 0 : i + 1));
+        if (solved) {
+          puzzleWinBanner.classList.remove('hidden');
+          triggerCelebrationBurst(width / 2, height / 2, 55);
+        }
+      }
+
+      document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
+      document.getElementById('puzzle-solve-btn').addEventListener('click', () => {
+        puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        renderPuzzle();
+        checkPuzzleSolved();
+      });
+      shufflePuzzle();
+
+      /* ---------------------------------------------------------
+         6. OUR FROZEN MEMORY COLLECTION (Polaroids + Upload)
+      --------------------------------------------------------- */
+      const defaultMemories = [
+        {
+          id: 'm1',
+          type: 'polaroid',
+          caption: 'The day our winter love story began ❄️',
+          date: 'Chapter One • Forever',
+          gradient: 'from-[#16345c] via-[#274b7a] to-[#3a366b]',
+          emoji: '❄️💙',
+          note: 'Future Photo Slot • Tap Upload to add our picture'
+        },
+        {
+          id: 'm2',
+          type: 'chat',
+          caption: '"Goodnight my love, wish I was right beside you."',
+          date: 'Late Night Conversations 💬',
+          chatMessages: [
+            { sender: 'me', text: 'Are you warm enough tonight, Shosho? ❄️' },
+            { sender: 'her', text: 'Always warmer whenever I am talking to you ❤️' },
+            { sender: 'me', text: 'Counting down until I can hold you for real.' }
+          ]
+        },
+        {
+          id: 'm3',
+          type: 'polaroid',
+          caption: 'Our first real snowy walk holding hands 🤝',
+          date: 'Waiting For Us • Soon',
+          gradient: 'from-[#1a3a63] via-[#1f5673] to-[#2e3b6e]',
+          emoji: '⛄✨',
+          note: 'Reserved for our first in-person winter photograph'
+        },
+        {
+          id: 'm4',
+          type: 'chat',
+          caption: 'My favorite notification on every single day 📱',
+          date: 'Our Little Messages 💬',
+          chatMessages: [
+            { sender: 'her', text: 'I miss you so much today 🥺' },
+            { sender: 'me', text: 'Close your eyes and feel my arms around you, princess.' },
+            { sender: 'me', text: 'I love you beyond infinity. ♾️' }
+          ]
+        },
+        {
+          id: 'm5',
+          type: 'polaroid',
+          caption: 'Two hearts glowing under the same winter moon 🌙',
+          date: 'Across The Miles',
+          gradient: 'from-[#13294b] via-[#2b386b] to-[#473366]',
+          emoji: '🌙💖',
+          note: 'Upload your favorite selfie or screenshot anytime'
+        },
+        {
+          id: 'm6',
+          type: 'polaroid',
+          caption: 'Celebrating countless Decembers side by side 🎄',
+          date: 'Our Future',
+          gradient: 'from-[#153159] via-[#1d4c6b] to-[#382f63]',
+          emoji: '🥂❄️',
+          note: 'Every year, every winter, every lifetime'
+        }
+      ];
+
+      let memories = JSON.parse(localStorage.getItem('shosho_memories') || 'null') || defaultMemories;
+      let currentMemFilter = 'all';
+      const memoriesGrid = document.getElementById('memories-grid');
+
+      function renderMemories() {
+        memoriesGrid.innerHTML = '';
+        const filtered = memories.filter(m => currentMemFilter === 'all' || m.type === currentMemFilter);
+
+        filtered.forEach(mem => {
+          const card = document.createElement('div');
+          card.className = 'group bg-frost text-midnight p-3.5 pb-6 rounded-2xl shadow-[0_14px_38px_rgba(4,12,26,0.55)] hover:-translate-y-2 hover:rotate-1 transition-all duration-300 cursor-pointer';
+
+          let visualHTML = '';
+          if (mem.imgData) {
+            visualHTML = `<img src="${mem.imgData}" alt="${mem.caption}" class="w-full h-full object-cover" />`;
+          } else if (mem.type === 'chat' && mem.chatMessages) {
+            visualHTML = `
+              <div class="w-full h-full bg-gradient-to-b from-midnight to-deepnight p-4 flex flex-col justify-center gap-2 text-left">
+                ${mem.chatMessages.map(msg => `
+                  <div class="px-3 py-1.5 rounded-2xl text-xs max-w-[85%] ${msg.sender === 'me' ? 'self-end bg-icy text-midnight font-medium' : 'self-start bg-white/15 text-frost'}">
+                    ${msg.text}
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          } else {
+            visualHTML = `
+              <div class="w-full h-full bg-gradient-to-br ${mem.gradient || 'from-midnight to-[#244473]'} flex flex-col items-center justify-center p-5 text-center text-frost">
+                <span class="text-4xl mb-2 group-hover:scale-110 transition-transform">${mem.emoji || '❄️'}</span>
+                <span class="text-xs text-icy/85 font-medium">${mem.note || 'Frozen Memory'}</span>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-3.5 relative">
+              ${visualHTML}
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-deepnight/70 text-frost text-[10px] backdrop-blur-sm">🔍 View</span>
+            </div>
+            <p class="font-script text-2xl text-midnight text-center leading-snug px-1">${mem.caption}</p>
+            <p class="text-[11px] text-midnight/60 uppercase tracking-widest text-center mt-1">${mem.date}</p>
+          `;
+
+          card.addEventListener('click', () => {
+            const lbVisual = document.getElementById('lightbox-visual');
+            lbVisual.innerHTML = visualHTML;
+            document.getElementById('lightbox-caption').textContent = mem.caption;
+            document.getElementById('lightbox-date').textContent = mem.date;
+            document.getElementById('memory-lightbox').classList.remove('hidden');
+          });
+
+          memoriesGrid.appendChild(card);
+        });
+      }
+      renderMemories();
+
+      document.querySelectorAll('.mem-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMemFilter = btn.dataset.memFilter;
+          document.querySelectorAll('.mem-filter-btn').forEach(b => {
+            b.className = 'mem-filter-btn px-4 py-2 rounded-full glass-card text-frost text-xs font-medium hover:bg-icy/15 cursor-pointer';
+          });
+          btn.className = 'mem-filter-btn px-4 py-2 rounded-full bg-icy text-midnight text-xs font-semibold cursor-pointer';
+          renderMemories();
+        });
+      });
+
+      document.getElementById('close-lightbox-btn').addEventListener('click', () => {
+        document.getElementById('memory-lightbox').classList.add('hidden');
+      });
+
+      // Photo / Chat Screenshot Upload
+      document.getElementById('memory-upload-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          memories.unshift({
+            id: 'upload_' + Date.now(),
+            type: 'polaroid',
+            caption: 'A precious moment saved in our winter album ❤️',
+            date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            imgData: reader.result
+          });
+          try {
+            localStorage.setItem('shosho_memories', JSON.stringify(memories.slice(0, 12)));
+          } catch (_) { /* Handle storage quota gracefully */ }
+          renderMemories();
+          triggerCelebrationBurst(width / 2, height / 2, 45);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      /* ---------------------------------------------------------
+         7. OUR FOREVER PROMISES (8 Glowing Ice Crystals)
+      --------------------------------------------------------- */
+      const promisesList = [
+        "I promise to keep choosing you.",
+        "I promise to make you feel loved.",
+        "I promise to respect your feelings.",
+        "I promise to communicate even when things get difficult.",
+        "I promise to celebrate your little victories.",
+        "I promise to never let distance define our love.",
+        "I promise to keep dreaming about our future together.",
+        "I promise to love you through every season of life."
+      ];
+
+      const promisesGrid = document.getElementById('promises-grid');
+      promisesList.forEach((promiseText, i) => {
+        const crystal = document.createElement('div');
+        crystal.className = 'crystal-card glass-card rounded-3xl p-6 text-center flex flex-col items-center justify-center min-h-[190px] cursor-pointer select-none';
+        crystal.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl rotate-45 bg-gradient-to-br from-icy/35 to-blush/25 border border-icy/50 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(189,235,255,0.3)]">
+            <span class="-rotate-45 text-lg">💎</span>
+          </div>
+          <span class="text-[10px] uppercase tracking-widest text-icy/70 mb-1.5">Promise #${i + 1}</span>
+          <p class="font-serif text-lg sm:text-xl text-frost font-semibold leading-snug">${promiseText}</p>
+        `;
+        crystal.addEventListener('click', () => {
+          crystal.classList.toggle('crystal-active');
+          const rect = crystal.getBoundingClientRect();
+          triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+        });
+        promisesGrid.appendChild(crystal);
+      });
+
+      /* ---------------------------------------------------------
+         8. OUR FUTURE DREAMS ("Things We Still Have to Do Together")
+      --------------------------------------------------------- */
+      const defaultDreams = [
+        { text: "Our first real winter walk together.", done: false, icon: "❄️" },
+        { text: "Watching snowfall while holding hands.", done: false, icon: "🤝" },
+        { text: "Our first real hug.", done: false, icon: "🤗" },
+        { text: "Cooking together.", done: false, icon: "🍝" },
+        { text: "Watching movies under one blanket.", done: false, icon: "🎬" },
+        { text: "Taking silly photographs.", done: false, icon: "📸" },
+        { text: "Traveling somewhere beautiful.", done: false, icon: "✈️" },
+        { text: "Celebrating New Year's Eve together.", done: false, icon: "🎆" },
+        { text: "Growing old together.", done: false, icon: "♾️" }
+      ];
+
+      let dreams = JSON.parse(localStorage.getItem('shosho_dreams') || 'null') || defaultDreams;
+      const dreamsGrid = document.getElementById('dreams-grid');
+
+      function renderDreams() {
+        dreamsGrid.innerHTML = '';
+        let completedCount = 0;
+
+        dreams.forEach((dream, idx) => {
+          if (dream.done) completedCount++;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `text-left p-5 rounded-2xl transition-all duration-300 flex items-center gap-3.5 cursor-pointer ${
+            dream.done
+              ? 'bg-gradient-to-r from-icy/25 to-blush/25 border border-blush/60 shadow-[0_0_25px_rgba(255,214,231,0.25)]'
+              : 'glass-card hover:bg-icy/10'
+          }`;
+          card.innerHTML = `
+            <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center border ${
+              dream.done ? 'bg-blush text-midnight border-blush font-bold' : 'border-icy/40 text-icy'
+            }">
+              ${dream.done ? '✓' : dream.icon || '🌙'}
+            </div>
+            <div class="flex-1">
+              <p class="text-sm sm:text-base font-medium ${dream.done ? 'text-blush line-through decoration-blush/60' : 'text-frost'}">
+                ${dream.text}
+              </p>
+              <span class="text-[11px] ${dream.done ? 'text-icy' : 'text-frost/50'}">
+                ${dream.done ? 'Dream Come True ✨' : 'Tap to mark fulfilled'}
+              </span>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            dreams[idx].done = !dreams[idx].done;
+            localStorage.setItem('shosho_dreams', JSON.stringify(dreams));
+            renderDreams();
+            if (dreams[idx].done) {
+              const rect = card.getBoundingClientRect();
+              triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+            }
+          });
+          dreamsGrid.appendChild(card);
+        });
+
+        const pct = dreams.length ? Math.round((completedCount / dreams.length) * 100) : 0;
+        document.getElementById('dreams-progress-text').textContent = `${completedCount} / ${dreams.length} Completed ✨`;
+        document.getElementById('dreams-progress-bar').style.width = `${pct}%`;
+      }
+      renderDreams();
+
+      document.getElementById('add-dream-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('new-dream-input');
+        const val = input.value.trim();
+        if (!val) return;
+        dreams.push({ text: val, done: false, icon: '💖' });
+        localStorage.setItem('shosho_dreams', JSON.stringify(dreams));
+        input.value = '';
+        renderDreams();
+      });
+
+      /* ---------------------------------------------------------
+         9. THE RANDOM LOVE GENERATOR (65 Romantic Messages)
+      --------------------------------------------------------- */
+      const loveMessages = [
+        "If I could teleport anywhere, I'd choose your arms.",
+        "You're my favorite notification.",
+        "Somehow, even from miles away, you make my world feel complete.",
+        "I wish I could steal one kiss from you right now.",
+        "You're my favorite person in every universe.",
+        "If forever has a destination, I hope it's wherever you are.",
+        "Even the coldest December night feels like spring when I hear your voice.",
+        "You are the prettiest thought that crosses my mind every single morning.",
+        "No distance could ever shrink the space you hold inside my heart, Shosho.",
+        "When I look at the moon, I smile knowing you're under the very same sky.",
+        "You are my peace after a long day and my excitement when a new day begins.",
+        "If I had a flower for every time I thought of you today, I'd walk through an endless garden.",
+        "Loving you is the easiest, most natural thing I have ever done.",
+        "One day, 'I miss you' will turn into 'Pass me the blanket, my love.'",
+        "You are softer than snowfall and brighter than the northern lights.",
+        "Every love song suddenly made sense the moment you entered my life.",
+        "I don't just love who you are — I love who I am when I'm with you.",
+        "My favorite place in the universe is right next to you.",
+        "You make my heart skip a beat even through a phone screen.",
+        "If I could bottle up your laugh, I'd listen to it forever.",
+        "You are my once-in-a-lifetime miracle, Shosho.",
+        "Every mile between us is temporary; every beat of my heart for you is permanent.",
+        "I want to hold your hand through every winter, spring, summer, and autumn.",
+        "You are the warmest miracle in my frozen winter.",
+        "Just thinking about your smile makes everything feel okay again.",
+        "I fall in love with you a little more every single day.",
+        "You are my home, no matter what city or country I am standing in.",
+        "My heart whispers your name in every quiet moment.",
+        "I would cross oceans and snowstorms just to see your eyes light up.",
+        "You are my best friend, my soulmate, and my favorite adventure.",
+        "Nothing in this world shines brighter than your soul, Shosho.",
+        "You deserve every bit of happiness, gentleness, and love in this universe.",
+        "I am endlessly proud of you and endlessly grateful you are mine.",
+        "Your voice is my favorite lullaby.",
+        "I can't wait for the morning I wake up and realize there is no distance left between us.",
+        "You are the sweetest chapter of my entire life.",
+        "Whenever you feel tired, rest your heart in mine.",
+        "You make ordinary days feel like fairy tales.",
+        "If I could give you one gift, I'd let you see yourself through my eyes.",
+        "Every second waiting for you is worth a lifetime with you.",
+        "You are my sunshine disguised as a winter princess.",
+        "My favorite hobby is daydreaming about our future together.",
+        "No matter how busy life gets, you are always my #1 priority.",
+        "You are the answer to every silent wish I ever made.",
+        "I love your kindness, your beauty, your laugh, and every little detail about you.",
+        "Even silence with you feels warmer than a thousand conversations with anyone else.",
+        "You have bewitched my heart completely, Shosho.",
+        "I promise to always protect your smile.",
+        "You are my favorite hello and my hardest goodbye.",
+        "Until I can hold you in my arms, I am holding you in every heartbeat.",
+        "You make me believe in forever without a single doubt.",
+        "Every snowflake reminds me how unique and irreplaceable you are.",
+        "You are my today and all of my tomorrows.",
+        "Thank you for existing and for choosing me back.",
+        "I love you more than words, more than miles, and more than time itself.",
+        "You are my sweetest addiction and my calmest sanctuary.",
+        "One hug from you could fix everything.",
+        "You are pure magic, my sweet Shosho.",
+        "My soul recognized yours the very first moment we talked.",
+        "I want to grow old telling stories about how we conquered the distance.",
+        "You are the jewel of my winter and the light of my life.",
+        "Sending a thousand forehead kisses across the sky to you right now.",
+        "You are loved beyond measure, wanted beyond words, and cherished forever.",
+        "Every road in my heart leads straight back to Shosho.",
+        "You + Me = Forever. Never forget that. ♾️❤️"
+      ];
+
+      let lastLoveIdx = 0;
+      const loveQuoteEl = document.getElementById('love-quote-text');
+      const loveCounterEl = document.getElementById('love-quote-counter');
+      const genLoveBtn = document.getElementById('generate-love-btn');
+
+      genLoveBtn.addEventListener('click', () => {
+        let nextIdx;
+        do {
+          nextIdx = Math.floor(Math.random() * loveMessages.length);
+        } while (nextIdx === lastLoveIdx && loveMessages.length > 1);
+        lastLoveIdx = nextIdx;
+
+        loveQuoteEl.style.opacity = '0';
+        loveQuoteEl.style.transform = 'translateY(8px)';
+        setTimeout(() => {
+          loveQuoteEl.textContent = `"${loveMessages[nextIdx]}"`;
+          loveCounterEl.textContent = `Love Note #${nextIdx + 1} of ${loveMessages.length}`;
+          loveQuoteEl.style.opacity = '1';
+          loveQuoteEl.style.transform = 'translateY(0)';
+        }, 180);
+
+        const rect = genLoveBtn.getBoundingClientRect();
+        triggerCelebrationBurst(rect.left + rect.width / 2, rect.top, 26);
+      });
+
+      /* ---------------------------------------------------------
+         10. SECRET SURPRISE GIFT BOX
+      --------------------------------------------------------- */
+      const giftWrapper = document.getElementById('gift-box-wrapper');
+      const secretReveal = document.getElementById('secret-surprise-reveal');
+      let giftOpened = false;
+
+      function openSecretGift() {
+        if (!giftOpened) {
+          giftOpened = true;
+          giftWrapper.classList.add('gift-opened');
+          secretReveal.classList.remove('hidden');
+        }
+        const rect = giftWrapper.getBoundingClientRect();
+        triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
+      }
+
+      giftWrapper.addEventListener('click', openSecretGift);
+      giftWrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSecretGift();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
